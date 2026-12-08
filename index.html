@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Happy Birthday, 橙 · 心想事橙</title>
+    <script type="module" crossorigin src="./assets/index-C-3TVxXC.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-BDpLNdf0.js">
+    <link rel="modulepreload" crossorigin href="./assets/mediapipe-BVDIC2PR.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-XxDXLh_l.css">
+  </head>
+  <body>
+    <!-- 3D WebGL 画布容器 -->
+    <div id="canvas-container" aria-label="3D 交互圣诞树"></div>
+
+    <!-- 开场仪式感幕布（点击同时解锁音频自动播放） -->
+    <div id="intro-overlay" class="intro-overlay">
+      <div class="intro-card">
+        <div class="intro-sparkle" aria-hidden="true">✦</div>
+        <p id="intro-recipient" class="intro-recipient">To My Dearest Friend</p>
+        <h1 id="intro-title" class="intro-title">Happy Birthday</h1>
+        <p id="intro-subtitle" class="intro-subtitle"></p>
+        <button id="intro-start-btn" class="intro-btn" type="button">点亮你的专属星光树</button>
+        <p id="intro-hint" class="intro-hint"></p>
+      </div>
+    </div>
+
+    <!-- 顶部标题祝福层 -->
+    <header class="hero-header hud-element">
+      <div id="hero-recipient" class="hero-recipient"></div>
+      <h1 id="hero-title" class="hero-title"></h1>
+      <p id="hero-subtitle" class="hero-subtitle"></p>
+    </header>
+
+    <!-- 右上角轻量工具：沉浸模式 + 主题切换 -->
+    <div class="top-actions hud-element">
+      <div id="theme-switcher" class="theme-switcher" role="group" aria-label="视觉主题"></div>
+    </div>
+    <button
+      id="btn-toggle-hud"
+      class="clean-toggle"
+      type="button"
+      title="隐藏/显示界面（快捷键 H，方便录屏）"
+      aria-label="隐藏或显示界面"
+    >
+      ✦
+    </button>
+
+    <!-- 手势实时提示气泡 -->
+    <div id="gesture-toast" class="gesture-toast" role="status" aria-live="polite"></div>
+
+    <!-- 照片特写切换浮条 -->
+    <div id="focus-banner" class="focus-banner hud-element">
+      <button id="btn-prev-photo" class="icon-pill" type="button" aria-label="上一张">‹</button>
+      <div class="focus-meta">
+        <span id="focus-counter" class="focus-counter">01 / 26</span>
+        <span id="focus-caption" class="focus-caption"></span>
+      </div>
+      <button id="btn-next-photo" class="icon-pill" type="button" aria-label="下一张">›</button>
+      <button id="btn-edit-caption" class="icon-pill icon-pill--edit" type="button" title="编辑照片下方文字与字体" hidden>✎</button>
+      <button id="btn-close-focus" class="icon-pill icon-pill--subtle" type="button" aria-label="返回星河">✕</button>
+    </div>
+
+    <!-- 本地编辑面板（仅本地预览可见，正式发给朋友的链接会自动隐藏） -->
+    <div id="caption-editor" class="caption-editor hud-element" hidden>
+      <div class="editor-row">
+        <input
+          id="caption-input"
+          class="editor-input"
+          type="text"
+          maxlength="24"
+          placeholder="输入这张照片下方的小字（留空则不显示）"
+        />
+        <button id="btn-save-captions" class="editor-save-btn" type="button">保存到项目</button>
+      </div>
+      <div id="font-picker" class="editor-fonts" role="group" aria-label="选择照片字体"></div>
+    </div>
+
+    <!-- 底部玻璃拟态交互 Dock -->
+    <nav class="bottom-dock hud-element" aria-label="交互控制栏">
+      <div class="dock-group">
+        <button class="dock-btn is-active" data-mode="TREE" type="button">
+          <span class="dock-icon">✊</span><span>圣诞树</span>
+        </button>
+        <button class="dock-btn" data-mode="SCATTER" type="button">
+          <span class="dock-icon">🖐️</span><span>星河</span>
+        </button>
+        <button class="dock-btn" data-mode="FOCUS" type="button">
+          <span class="dock-icon">🤏</span><span>看照片</span>
+        </button>
+      </div>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <div class="dock-group">
+        <button id="btn-camera" class="dock-btn" type="button" title="开启摄像头手势交互">
+          <span class="dock-icon">📷</span><span>手势</span>
+        </button>
+        <button id="btn-music" class="dock-btn" type="button" title="播放/暂停背景音乐">
+          <span class="dock-icon music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="music-label" class="music-label">音乐</span>
+        </button>
+        <button id="btn-upload" class="dock-btn" type="button" title="临时选照片挂到树上">
+          <span class="dock-icon">🖼️</span><span>加图</span>
+        </button>
+      </div>
+      <input id="photo-upload-input" type="file" accept="image/*" multiple hidden />
+    </nav>
+
+    <!-- 右下角摄像头骨骼小窗（可一键折叠） -->
+    <aside id="camera-pip" class="camera-pip" aria-label="手势识别预览">
+      <video id="webcam-video" playsinline muted hidden></video>
+      <canvas id="webcam-canvas"></canvas>
+      <button id="btn-hide-pip" class="pip-toggle" type="button" title="折叠/展开预览窗">手势追踪中</button>
+    </aside>
+
+  </body>
+</html>
